@@ -52,14 +52,14 @@ Logging out keeps your progress and display name. Logging back in with the same 
 | Finish a lesson | **+75** |
 | Start a new profile | **25** |
 | Pick a gift: bonus outcome | **+50** |
-| Gift when all 12 creatures are owned | **+25** |
+| Gift when the creature is a duplicate or all 12 are owned | **+25** |
 | Catch a random creature in Prizes | **−100** |
-| Catch when all 12 are already owned | **−100, then +25 back (net −75)** |
+| Catch when the creature is a duplicate or all 12 are owned | **−100, then +25 back (net −75)** |
 | Level up in Prizes | **−150** |
 | Successful steal from a friend | **−200** |
 | Blocked or empty raid | **0** |
 
-Gift odds are 40% nothing, 30% bonus Brainbucks, and 30% a random creature you do not own yet. If you own all 12, the creature outcome pays +25 instead. Every lesson pays the full 75 even if some answers miss. Your best accuracy per lesson is saved.
+Gift odds are 40% nothing, 30% bonus Brainbucks, and 30% a random creature. If you already own that creature (or already own all 12), the creature outcome pays +25 instead. Every lesson pays the full 75 even if some answers miss. Your best accuracy per lesson is saved.
 
 The weekly goal on Home is 5 lessons. It resets at the start of a new week and is a progress marker only, not a bonus payout.
 

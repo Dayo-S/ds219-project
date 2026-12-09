@@ -79,8 +79,8 @@ The earlier v0.1 one-screen quiz was replaced after the user explicitly chose th
 | Finish a lesson | +75 Brainbucks |
 | Gift: nothing (40%) | 0 |
 | Gift: bonus (30%) | +50 Brainbucks |
-| Gift: creature (30%) | One random creature you do not own; if all are owned, +25 Brainbucks instead |
-| Prizes: catch | −100 Brainbucks; random unowned creature, or +25 if all owned |
+| Gift: creature (30%) | One random creature; if it is a duplicate or all 12 are owned, +25 Brainbucks instead |
+| Prizes: catch | −100 Brainbucks; one random creature; if it is a duplicate or all 12 are owned, +25 Brainbucks instead (net −75) |
 | Prizes: level up | −150 Brainbucks; level +1 |
 | Successful raid | −200 Brainbucks; one random unowned creature moves from the friend to the player |
 | Blocked raid | 0 Brainbucks; shield blocks the steal |
@@ -101,7 +101,7 @@ There are 12 creatures across four rarities:
 - **Ultra Rare:** `neon-cat`, `glitch-gremlin`, `mewing-moth`
 - **Ultimate:** `aura-axolotl`, `chungus-cloud`
 
-The collection shows **only owned creatures**, sorted Ultimate → Ultra Rare → Rare → Common. The highest-rarity owned creature is marked **Top**. Duplicate ids are filtered out.
+The collection shows **only owned creatures**, sorted Ultimate → Ultra Rare → Rare → Common. The highest-rarity owned creature is marked **Top**. Duplicate catches never add a second copy; they pay 25 Brainbucks instead.
 
 ### 4.6 Settings
 
@@ -205,10 +205,10 @@ Run the server and work through this checklist. Every applicable row should pass
 | 3 | Open **Sign up**, enter a 3-character password | Inline error says to use at least 4 characters |
 | 4 | Sign up with valid fields | Tutorial opens; close it; Home shows the display name, 25 Brainbucks, Lv 1, weekly `0/5`, and a starter No-Cap Cat |
 | 5 | Play Basic Math, answer 9 correctly and 1 wrong | Feedback is visible and announced; accuracy is 90%; balance gains 75; gift screen appears |
-| 6 | Pick a gift | Outcome is nothing, +50, or a creature; Continue returns Home; weekly count increments |
+| 6 | Pick a gift | Outcome is nothing, +50, or a creature; a duplicate/all-owned creature pays +25 instead; Continue returns Home; weekly count increments |
 | 7 | Play Division and submit a wrong number | Correct answer is shown; Next is focused; finish the round for +75 |
 | 8 | Play Multiplication; make one wrong pair, then finish both boards | Wrong message appears; board advances; accuracy reflects the mistake; gift screen appears |
-| 9 | Open Prizes with enough balance | Catch (−100) and level up (−150) work and show a result screen; balance and level update |
+| 9 | Open Prizes with enough balance | Catch (−100) and level up (−150) work and show a result screen; balance and level update; a duplicate/all-owned catch adds 25 back |
 | 10 | Open Prizes with too little balance | Unaffordable buttons are disabled; earn-more actions still work |
 | 11 | Open Community and a friend profile | Friend level, lessons, top creature, shield state, and raid button render |
 | 12 | Raid Jake or Josephine | Result is **Steal blocked!**; balance does not change |

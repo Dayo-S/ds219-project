@@ -984,14 +984,17 @@
   }
 
   function grantRandomCreature() {
-    var unowned = CREATURES.filter(function (creature) {
-      return state.caught.indexOf(creature.id) === -1;
-    });
-    if (!unowned.length) {
+    var creature = pick(CREATURES);
+    if (state.caught.indexOf(creature.id) !== -1) {
       state.brainbucks += 25;
-      return { type: "bonus", amount: 25, allOwned: true };
+      return {
+        type: "bonus",
+        amount: 25,
+        duplicate: true,
+        allOwned: state.caught.length >= CREATURES.length,
+        creature: creature
+      };
     }
-    var creature = pick(unowned);
     state.caught.push(creature.id);
     return { type: "creature", creature: creature };
   }
@@ -1011,11 +1014,16 @@
         '</div>';
     }
     if (outcome.type === "bonus") {
+      var bonusText = outcome.allOwned
+        ? 'You already own every Brainbuzz, so you got a Brainbucks top-up instead.'
+        : (outcome.duplicate
+          ? 'You already own ' + esc(outcome.creature.name) + ', so you got a Brainbucks top-up instead.'
+          : 'Bonus Brainbucks. Spend them in the Prizes store.');
       return '<div class="gift-result">' +
         '<span class="big" aria-hidden="true">🤑</span>' +
         '<p class="eyebrow">Gift opened</p>' +
         '<h1 id="giftTitle" tabindex="-1">+' + outcome.amount + ' Brainbucks!</h1>' +
-        '<p>' + (outcome.allOwned ? 'You already own every Brainbuzz, so you got a Brainbucks top-up instead.' : 'Bonus Brainbucks. Spend them in the Prizes store.') + '</p>' +
+        '<p>' + bonusText + '</p>' +
         '<p class="fine">Balance: ' + money(state.brainbucks) + ' Brainbucks</p>' +
         continueBtn +
         '</div>';
@@ -1108,7 +1116,7 @@
       '</div>' +
       '<div class="balance-note"><span>Your balance</span><strong>🪙 ' + money(state.brainbucks) + '</strong></div>' +
       '<div class="store">' +
-      storeCardHTML({ icon: '🎲', title: 'Catch a Brainbuzz', desc: 'Add a random Brainbuzz you do not own yet.', cost: COSTS.catch, id: 'buyCatch', action: 'Catch', primary: true }) +
+      storeCardHTML({ icon: '🎲', title: 'Catch a Brainbuzz', desc: 'Try to catch a random Brainbuzz. Duplicates pay 25 Brainbucks.', cost: COSTS.catch, id: 'buyCatch', action: 'Catch', primary: true }) +
       storeCardHTML({ icon: '⬆️', title: 'Level Up', desc: 'Bump your profile level by one.', cost: COSTS.level, id: 'buyLevel', action: 'Level up', primary: false }) +
       storeCardHTML({ icon: '🦹', title: 'Steal a Brainbuzz', desc: 'Raid a friend. A shield blocks the steal, and you are only charged on success.', cost: COSTS.steal, id: 'startSteal', action: 'Find a target', primary: false }) +
       '</div>' +
@@ -1164,15 +1172,20 @@
 
     if (params.kind === "catch") {
       next = "prizes";
-      if (params.grant && params.grant.type === "creature") {
+      var grant = params.grant || {};
+      if (grant.type === "creature") {
         icon = "🎉";
         title = "Congrats on selection!";
-        card = creatureCardHTML(params.grant.creature);
-        text = "A new <strong>" + params.grant.creature.rarity + "</strong> " + esc(params.grant.creature.name) + " joined your collection.";
-      } else {
+        card = creatureCardHTML(grant.creature);
+        text = "A new <strong>" + grant.creature.rarity + "</strong> " + esc(grant.creature.name) + " joined your collection.";
+      } else if (grant.allOwned) {
         icon = "🪙";
         title = "Inventory complete!";
         text = "You already own every Brainbuzz, so we added 25 Brainbucks instead.";
+      } else {
+        icon = "🪙";
+        title = "Duplicate catch!";
+        text = "You already own " + esc(grant.creature ? grant.creature.name : "that Brainbuzz") + ", so we added 25 Brainbucks instead.";
       }
     } else if (params.kind === "level") {
       next = "prizes";
