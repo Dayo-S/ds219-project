@@ -1,0 +1,16 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Editor settings
+.vscode/
+.idea/
+
+# Dependencies (not used in v0.1; ignored defensively)
+node_modules/
+
+# Secrets — never commit these
+.env
+.env.*
