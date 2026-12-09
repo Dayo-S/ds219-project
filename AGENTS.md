@@ -2,13 +2,13 @@
 
 ## Project summary
 
-Catch a Brainbuzz is a front-end, mobile-style study game for Gen Alpha students. A player creates a local demo profile, finishes 10-item lessons, earns Brainbucks, opens mystery gifts, catches collectible Brainbuzzes, and raids seeded friends. It implements the full *Catch a Brainbuzz* UI/UX prototype as a clickable demo.
+Catch a Brainbuzz is a responsive, front-end study game for Gen Alpha students. A player creates a local demo profile, finishes 10-item lessons, earns Brainbucks, opens mystery gifts, catches collectible Brainbuzzes, and raids seeded friends. It implements the full *Catch a Brainbuzz* UI/UX prototype as a clickable demo, using a full-width website shell with a desktop sidebar and a mobile bottom nav.
 
 Everything is static: one `index.html`, one stylesheet, one script. Auth, friends, raids, and notifications are simulated locally. There is no backend and no network traffic after the assets load.
 
 **Scope sentence:** Gen Alpha students waste time re-reading notes without checking what actually stuck. The smallest version is one phone-sized screen that turns a 10-question lesson into a catch-and-collect round.
 
-**Scope history:** v0.1 was a one-screen quiz with a rival bot. After that build, the user explicitly chose the full clickable prototype demo (auth, four tabs, three quiz formats, gift gacha, store, fake friends, raids, shields, profile, collection, settings). The full demo replaces v0.1; do not shrink it back without asking.
+**Scope history:** v0.1 was a one-screen quiz with a rival bot. After that build, the user explicitly chose the full clickable prototype demo (auth, four tabs, six lessons across three quiz formats, gift gacha, store, fake friends, raids, shields, profile, collection, settings). The full demo replaces v0.1; do not shrink it back without asking.
 
 ## Instructions given to the agent
 
@@ -46,13 +46,17 @@ Everything is static: one `index.html`, one stylesheet, one script. Auth, friend
 ## File map
 
 ```
-index.html   one-page app shell: app bar, screen, tab bar, modal, toast, favicon
-style.css    prototype palette, all screens, light/dark themes, responsive and reduced-motion styles
-script.js    data, state, router, auth, lessons, gifts, store, community, profile, settings
-README.md    scope sentence, run steps, demo login, economy, limitations
-SPEC.md      full-demo scope, economy, state, out-of-scope list, manual test checklist
-AGENTS.md    this file
-.gitignore   editor/OS junk, .env, node_modules (defensive)
+index.html      one-page app shell: sidebar, app bar, screen, bottom nav, modal, toast, favicon
+style.css       prototype palette, full-width layouts, all screens, light/dark themes, responsive and reduced-motion styles
+script.js       data, state, router, auth, lessons, gifts, store, community, profile, settings
+Containerfile   optional static-server container
+.env.example    documents that no env vars are required (MODEL_URL not used)
+README.md       scope sentence, prerequisites, run steps, usage example, economy, limitations
+SPEC.md         full-demo scope, economy, state, out-of-scope list, manual test checklist
+PRESENTATION.md 2-minute demo outline for the final checkpoint
+.github/ISSUE_TEMPLATE/user-feedback.md  outside-tester feedback template
+AGENTS.md       this file
+.gitignore      editor/OS junk, .env, dependencies, build output
 ```
 
 If a change needs a new file, ask first.
@@ -65,8 +69,8 @@ If a change needs a new file, ask first.
 - Never put a password into storage, a template string, a toast, or the console.
 - Wrap `localStorage` reads and writes in `try/catch` so private mode and blocked storage do not crash the app.
 - Name things for the domain: `lessonRun`, `caught`, `brainbucks`, `friend`, `shield`, `giftOutcome`, not generic `data1`.
-- CSS custom properties for the palette. Mobile-first with one breakpoint at 520 px.
-- Every new screen needs a `CHROME` entry and a `ROUTES` entry, and must restore app bar/tab bar visibility correctly.
+- CSS custom properties for the palette. Mobile-first, with desktop layouts at wide widths and a bottom-nav fallback below 900 px. Keep the 360 px layout solid.
+- Every new screen needs a `CHROME` entry and a `ROUTES` entry, and must restore app bar/sidebar/bottom-nav visibility correctly.
 - Every new control must be a real `<button>`, `<input>`, or link, with a visible `:focus-visible` style.
 - Announce answer feedback with `role="status"`/`aria-live="polite"`. Keep progress bars labelled.
 - Comment only non-obvious decisions, not every line.
@@ -81,16 +85,23 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>. Stop with `Ctrl+C`. There is no build, test runner, or install step. Testing is the manual checklist in `SPEC.md`; explain that before claiming a change works.
 
+Optional container run (Podman/Docker must be running):
+
+```bash
+podman build -t catch-a-brainbuzz .
+podman run --rm -p 8000:8000 catch-a-brainbuzz
+```
+
 If a command changes files, say what it does before running it.
 
 ## Definition of done
 
 - [ ] The page loads with no console errors and no network requests after the static assets.
 - [ ] Welcome → login/sign-up → tutorial → Home works with mouse and keyboard.
-- [ ] All three lesson formats complete: multiple choice, fill in the blank, and matching (two boards).
+- [ ] All three lesson formats complete across the six-lesson catalog: multiple choice, fill in the blank, and matching (two boards).
 - [ ] Correct, wrong, and matching-mistake feedback is clear visually and announced.
 - [ ] Progress, correct count, accuracy, and best score stay in sync.
-- [ ] A lesson pays +75 and opens the gift screen; the gift outcome is handled.
+- [ ] A lesson pays 0–75 Brainbucks scaled by accuracy and opens the gift screen; the gift outcome is handled.
 - [ ] Prizes catch/level-up work, with disabled states when short on Brainbucks.
 - [ ] A shielded raid is blocked and costs nothing; a successful raid costs 200 and transfers a creature; an empty raid costs nothing.
 - [ ] The collection shows owned creatures only, grouped by rarity, with one Top marker.
