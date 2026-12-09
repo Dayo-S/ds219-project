@@ -1,108 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catch a Brainbuzz</title>
-  <meta name="description" content="A one-screen study game: answer a question, catch a Brainbuzz, and try to out-score Rival Rizz.">
+  <meta name="description" content="A gamified study demo: finish lessons, earn Brainbucks, catch Brainbuzzes, and raid friends.">
   <meta name="theme-color" content="#ff3d9a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="blobs" aria-hidden="true">
+  <div class="backdrop" aria-hidden="true">
     <span class="blob blob-pink"></span>
     <span class="blob blob-lavender"></span>
     <span class="blob blob-blue"></span>
-    <span class="blob blob-blush"></span>
   </div>
 
-  <main class="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">🧠</span>
-        <div class="brand-copy">
-          <h1>Catch a Brainbuzz</h1>
-          <p class="tagline">Study a little. Catch a lot.</p>
-        </div>
+  <div class="phone" id="phone">
+    <header class="appbar" id="appbar" hidden>
+      <div class="balance" aria-label="Brainbucks balance">
+        <span class="coin" aria-hidden="true">🪙</span>
+        <strong id="balanceValue">0</strong>
+        <span class="balance-label">Brainbucks</span>
       </div>
-
-      <div class="hud" aria-label="Round stats">
-        <div class="chip">
-          <span class="chip-label">Score</span>
-          <strong id="score">0</strong>
-        </div>
-        <div class="chip">
-          <span class="chip-label">Streak</span>
-          <strong id="streak">0</strong>
-        </div>
-        <div class="chip">
-          <span class="chip-label">Caught</span>
-          <strong id="caughtCount">0/10</strong>
-        </div>
-      </div>
+      <button class="profile-chip" id="profileChip" type="button">
+        <span class="profile-avatar" id="profileAvatar" aria-hidden="true">🦊</span>
+        <span class="profile-meta">
+          <span class="profile-name" id="profileName">Player</span>
+          <small id="profileLevel">Lv 1</small>
+        </span>
+      </button>
     </header>
 
-    <section class="card">
-      <div
-        class="progress"
-        id="progress"
-        role="progressbar"
-        aria-label="Round progress"
-        aria-valuemin="0"
-        aria-valuemax="10"
-        aria-valuenow="0"
-      >
-        <span class="progress-fill" id="progressFill"></span>
+    <main class="screen" id="screen" tabindex="-1"></main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Main navigation" hidden>
+      <button type="button" data-nav="home">
+        <span aria-hidden="true">🏠</span><span>Home</span>
+      </button>
+      <button type="button" data-nav="community">
+        <span aria-hidden="true">👥</span><span>Community</span>
+      </button>
+      <button type="button" data-nav="lessons">
+        <span aria-hidden="true">📚</span><span>Lessons</span>
+      </button>
+      <button type="button" data-nav="prizes">
+        <span aria-hidden="true">🎁</span><span>Prizes</span>
+      </button>
+    </nav>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+        <h2 id="modalTitle"></h2>
+        <div class="modal-body" id="modalBody"></div>
+        <button class="btn btn-primary" id="modalClose" type="button">Got it</button>
       </div>
+    </div>
 
-      <div class="round-meta">
-        <span class="lesson-tag" id="lessonTag">Starter deck</span>
-        <span class="rival" id="rivalScore">Rival Rizz: 0</span>
-      </div>
-
-      <div class="view" id="introView">
-        <p class="kicker">One screen &middot; ten questions</p>
-        <h2 class="headline">Answer. Catch. Repeat.</h2>
-        <p class="lede">
-          Every correct answer catches a Brainbuzz. Every miss hands one to Rival Rizz.
-          Beat the rival, fill your collection, and find out what actually stuck.
-        </p>
-        <button class="btn btn-primary" id="startBtn" type="button">Start the round</button>
-        <p class="fine">No account, no downloads. Your collection stays in this browser.</p>
-      </div>
-
-      <div class="view" id="quizView" hidden>
-        <h2 class="question" id="questionText" tabindex="-1"></h2>
-        <div class="options" id="options" role="group" aria-label="Answer choices"></div>
-
-        <div class="feedback" id="feedback" aria-live="polite" hidden>
-          <div class="catch-line">
-            <span class="catch-emoji" id="catchEmoji" aria-hidden="true"></span>
-            <div>
-              <p class="catch-title" id="catchTitle"></p>
-              <p class="catch-detail" id="catchDetail"></p>
-            </div>
-          </div>
-          <p class="explain" id="explain"></p>
-          <button class="btn btn-primary" id="nextBtn" type="button">Next question</button>
-        </div>
-      </div>
-
-      <div class="view" id="resultView" hidden>
-        <p class="kicker">Round complete</p>
-        <h2 class="headline" id="resultTitle"></h2>
-        <p class="result-summary" id="resultSummary"></p>
-
-        <h3 class="collection-title">Your collection</h3>
-        <ul class="collection" id="collection" aria-label="Brainbuzz collection"></ul>
-
-        <button class="btn btn-primary" id="replayBtn" type="button">Play again</button>
-      </div>
-    </section>
-
-    <p class="footer-note">Built from the Catch a Brainbuzz UI/UX prototype. No tracking, no accounts.</p>
-  </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script src="script.js"></script>
 </body>
