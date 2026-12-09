@@ -18,7 +18,7 @@ Catch a Brainbuzz borrows the collection-and-competition loop of games such as *
 
 The Figma prototype shows a full mobile app: authentication, onboarding, four tabs (Home, Community, Lessons, Prizes), a lesson runner, a gift gacha, a prize store, friend profiles, steal raids, shields, a profile, a collection, and settings.
 
-This repo implements that prototype as a **front-end-only clickable demo**. Every screen is reachable, the local economy works, and progress persists in one browser. Real accounts, a backend, and real social features are deliberately out of scope.
+This repo implements that prototype as a **front-end-only clickable demo** with a full-width website layout: a persistent sidebar and page grids on desktop, and a bottom nav plus single-column cards on mobile. Every screen is reachable, the local economy works, and progress persists in one browser. Real accounts, a backend, and real social features are deliberately out of scope.
 
 The earlier v0.1 one-screen quiz was replaced after the user explicitly chose the full clickable demo. The stack and accessibility constraints stayed the same.
 
@@ -33,7 +33,7 @@ The earlier v0.1 one-screen quiz was replaced after the user explicitly chose th
 | **Forgot username / password** | Validates the field, then shows a demo-only success message. No email is sent. |
 | **Tutorial** | One-time modal on the first successful sign-up/login, explaining study, gifts, and spending. |
 | **Home** | Greeting, weekly goal, balance, current lesson cards, and top Brainbuzz. |
-| **Lessons** | Catalog of the three lessons with best accuracy. |
+| **Lessons** | Catalog of the six lessons with best accuracy. |
 | **Lesson runner** | 10 questions or matches, progress bar, correct count, answer feedback, leave confirmation, and a completion gift. |
 | **Gift** | Pick one of three boxes after a lesson; shows the randomized outcome. |
 | **Prizes** | Catch a creature, level up, or start a raid, with prices and disabled states when short on Brainbucks. |
@@ -60,10 +60,13 @@ The earlier v0.1 one-screen quiz was replaced after the user explicitly chose th
 | Lesson | Format | Items |
 |---|---|---|
 | Basic Math | Multiple choice, four options | 10 questions |
+| Science Pop | Multiple choice, four options | 10 questions |
 | Division | Fill in the blank, numeric input | 10 questions |
+| Word Power | Fill in the blank, word input | 10 questions |
 | Multiplication | Matching equation to product | 2 boards × 5 pairs = 10 matches |
+| World Explorer | Matching place or landform to its fact | 2 boards × 5 pairs = 10 matches |
 
-- Each lesson pays **+75 Brainbucks** on completion, regardless of accuracy.
+- Each lesson pays `round(75 × accuracy ÷ 100)` Brainbucks. A perfect round pays 75; 9 out of 10 pays 68 (90% before rounding).
 - Multiple choice and fill-in allow one attempt per question.
 - Matching allows retries after a wrong pair; every wrong attempt counts as a mistake.
 - Accuracy is `correct ÷ (correct + mistakes)`. It is rounded to a whole percent.
@@ -76,7 +79,7 @@ The earlier v0.1 one-screen quiz was replaced after the user explicitly chose th
 | Event | Effect |
 |---|---:|
 | New profile | 25 Brainbucks, Level 1, No-Cap Cat |
-| Finish a lesson | +75 Brainbucks |
+| Finish a lesson | +0 to +75, scaled by accuracy (`round(75 × accuracy ÷ 100)`) |
 | Gift: nothing (40%) | 0 |
 | Gift: bonus (30%) | +50 Brainbucks |
 | Gift: creature (30%) | One random creature; if it is a duplicate or all 12 are owned, +25 Brainbucks instead |
@@ -164,7 +167,7 @@ One `localStorage` key: **`brainbuzz.demo.v1`**. The value is a JSON object:
 2. The player logs in or signs up. First-time users see the tutorial.
 3. Home shows the weekly goal, current lessons, balance, and top creature.
 4. The player starts a lesson, answers 10 items, and gets feedback after each one.
-5. Completing the lesson pays 75 Brainbucks and opens the gift screen.
+5. Completing the lesson pays 0–75 Brainbucks based on accuracy and opens the gift screen.
 6. The player picks one gift. The outcome is nothing, bonus Brainbucks, or a creature.
 7. Home and the profile update immediately.
 8. In Prizes, the player catches a creature, levels up, or starts a raid.
@@ -183,7 +186,9 @@ One `localStorage` key: **`brainbuzz.demo.v1`**. The value is a JSON object:
 
 ## 9. How to run
 
-Prerequisites: Python 3 (or any static file server) and a modern browser.
+Prerequisites: Python 3 (or any static file server) and a modern browser. Or Podman/Docker for the optional container run.
+
+### Without a container
 
 ```bash
 cd ds219-project
@@ -191,6 +196,20 @@ python -m http.server 8000
 ```
 
 Open <http://localhost:8000>. Stop the server with `Ctrl+C`.
+
+### With a container
+
+```bash
+cd ds219-project
+podman build -t catch-a-brainbuzz .
+podman run --rm -p 8000:8000 catch-a-brainbuzz
+```
+
+Docker works the same way with `docker` in place of `podman`.
+
+### Settings
+
+No environment variables are required, and `MODEL_URL` is not used because the app has no LLM/backend. In-app settings (notifications, sound, dark mode, auto-save) default to on/on/off/on and are stored in `brainbuzz.demo.v1`.
 
 GitHub Pages (optional): push to `main`, then go to **Settings → Pages → Deploy from a branch → main / (root)**. No build configuration is needed.
 
@@ -204,10 +223,11 @@ Run the server and work through this checklist. Every applicable row should pass
 | 2 | Press **Log In** with empty fields | Inline error appears and focus moves to the first empty field |
 | 3 | Open **Sign up**, enter a 3-character password | Inline error says to use at least 4 characters |
 | 4 | Sign up with valid fields | Tutorial opens; close it; Home shows the display name, 25 Brainbucks, Lv 1, weekly `0/5`, and a starter No-Cap Cat |
-| 5 | Play Basic Math, answer 9 correctly and 1 wrong | Feedback is visible and announced; accuracy is 90%; balance gains 75; gift screen appears |
+| 5 | Play Basic Math, answer 9 correctly and 1 wrong | Feedback is visible and announced; accuracy is 90%; balance gains 68; gift screen appears |
 | 6 | Pick a gift | Outcome is nothing, +50, or a creature; a duplicate/all-owned creature pays +25 instead; Continue returns Home; weekly count increments |
-| 7 | Play Division and submit a wrong number | Correct answer is shown; Next is focused; finish the round for +75 |
-| 8 | Play Multiplication; make one wrong pair, then finish both boards | Wrong message appears; board advances; accuracy reflects the mistake; gift screen appears |
+| 7 | Play Division and submit a wrong number | Correct answer is shown; Next is focused; finishing the round pays a reduced amount |
+| 8 | Play Multiplication; make one wrong pair, then finish both boards | Wrong message appears; board advances; accuracy and payout reflect the mistake; gift screen appears |
+| 8b | Play Science Pop, Word Power, and World Explorer | Each new lesson runs its format and appears in the catalog with a saved best score |
 | 9 | Open Prizes with enough balance | Catch (−100) and level up (−150) work and show a result screen; balance and level update; a duplicate/all-owned catch adds 25 back |
 | 10 | Open Prizes with too little balance | Unaffordable buttons are disabled; earn-more actions still work |
 | 11 | Open Community and a friend profile | Friend level, lessons, top creature, shield state, and raid button render |
@@ -230,12 +250,12 @@ Lighthouse was last run manually on the welcome screen and on Home in light and 
 
 ## 11. Design and accessibility requirements
 
-- **Palette:** plum base, hot pink `#ff3d9a`, lavender, blush, and ice blue. The prototype's chunky borders, hard shadows, and rounded cards are preserved.
+- **Palette:** off-white paper `#fffdf7`, near-black ink `#1e1e1e`, purple `#ad46ff` / `#8200db`, pink `#fbcee9`, and yellow `#fdc700`. The prototype's chunky borders, hard shadows, and rounded cards are preserved.
 - **Recognition over recall:** lesson tiles, lettered options, rarity labels, progress bars, and a collection that only shows owned creatures.
 - **Low cognitive load:** one question or match board at a time, short feedback, and a single primary action.
 - **Playful but school-appropriate:** meme-adjacent creature names and emoji; no profanity, slurs, gambling mechanics, or dark patterns.
 - **Accessible:** semantic landmarks, real `<button>` elements, visible `:focus-visible` rings, a focus-trapped dialog, `aria-live` feedback, labelled progress bars, and reduced-motion support.
-- **Responsive:** mobile-first, one breakpoint at 520 px, and a tested 360 px layout.
+- **Responsive:** mobile-first with a 360 px layout. Below 900 px the sidebar and desktop grids collapse to a bottom nav and single-column cards; a 520 px breakpoint tightens spacing.
 - **Themes:** light and dark, both contrast-checked.
 
 ## 12. Success criteria

@@ -8,9 +8,20 @@ desktop.ini
 .vscode/
 .idea/
 
-# Dependencies (not used in v0.1; ignored defensively)
+# Dependencies / virtual environments (not used, ignored defensively)
 node_modules/
+.venv/
+venv/
+env/
+
+# Python / build output
+__pycache__/
+*.pyc
+dist/
+build/
+*.log
 
 # Secrets — never commit these
 .env
 .env.*
+!.env.example
