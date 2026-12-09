@@ -36,70 +36,141 @@
     {
       id: "basic-math",
       title: "Basic Math",
-      grade: "Grade 3–5",
       emoji: "➕",
-      color: "#ffd93d",
-      blurb: "Addition and subtraction warm-ups.",
+      color: "#fdc700",
+      grade: "Grade 1 Math",
+      blurb: "Addition and subtraction warm-up.",
       format: "mc",
       questions: [
-        { q: "What is 1 + 2?", options: ["1", "2", "3", "4"], answer: 2 },
-        { q: "What is 7 + 5?", options: ["10", "12", "11", "13"], answer: 1 },
-        { q: "What is 9 − 4?", options: ["5", "4", "6", "13"], answer: 0 },
-        { q: "What is 6 + 8?", options: ["12", "14", "13", "15"], answer: 1 },
-        { q: "What is 15 − 7?", options: ["8", "7", "6", "9"], answer: 0 },
-        { q: "What is 4 + 9?", options: ["11", "12", "13", "14"], answer: 2 },
-        { q: "What is 20 − 6?", options: ["14", "13", "12", "15"], answer: 0 },
-        { q: "What is 3 + 3 + 4?", options: ["9", "11", "10", "12"], answer: 2 },
-        { q: "What is 18 − 9?", options: ["7", "8", "9", "10"], answer: 2 },
-        { q: "What is 5 + 7 + 2?", options: ["14", "12", "13", "15"], answer: 0 }
+        { q: "20 + 3 =", options: ["21", "22", "23", "24"], answer: 2 },
+        { q: "24 - 2 =", options: ["20", "22", "24", "26"], answer: 1 },
+        { q: "35 + 4 =", options: ["38", "39", "40", "41"], answer: 1 },
+        { q: "42 - 3 =", options: ["38", "39", "40", "41"], answer: 1 },
+        { q: "29 + 5 =", options: ["33", "34", "35", "36"], answer: 1 },
+        { q: "50 - 7 =", options: ["41", "42", "43", "44"], answer: 2 },
+        { q: "18 + 6 =", options: ["22", "23", "24", "25"], answer: 2 },
+        { q: "27 - 9 =", options: ["16", "17", "18", "19"], answer: 2 },
+        { q: "14 + 8 =", options: ["20", "21", "22", "23"], answer: 2 },
+        { q: "33 - 5 =", options: ["26", "27", "28", "29"], answer: 2 }
+      ]
+    },
+    {
+      id: "science-pop",
+      title: "Science Pop",
+      emoji: "🔬",
+      color: "#b8ffb8",
+      grade: "Grade 2 Science",
+      blurb: "Quick facts about plants, space, and matter.",
+      format: "mc",
+      questions: [
+        { q: "What do plants need to make food?", options: ["Moonlight", "Sunlight", "Wind only", "Sand"], answer: 1 },
+        { q: "Which planet is known as the Red Planet?", options: ["Earth", "Mars", "Venus", "Jupiter"], answer: 1 },
+        { q: "Water freezes at what temperature?", options: ["0°C", "10°C", "50°C", "100°C"], answer: 0 },
+        { q: "Which animal is a mammal?", options: ["Shark", "Frog", "Dolphin", "Lizard"], answer: 2 },
+        { q: "What gas do humans breathe in to live?", options: ["Oxygen", "Helium", "Smoke", "Carbon dioxide"], answer: 0 },
+        { q: "How many legs does an insect have?", options: ["4", "6", "8", "10"], answer: 1 },
+        { q: "Which part of a plant takes in water?", options: ["Leaf", "Flower", "Root", "Seed"], answer: 2 },
+        { q: "The Sun is a...", options: ["Planet", "Star", "Moon", "Comet"], answer: 1 },
+        { q: "Which state of matter is ice?", options: ["Solid", "Liquid", "Gas", "Plasma"], answer: 0 },
+        { q: "What do caterpillars become?", options: ["Beetles", "Butterflies", "Spiders", "Ants"], answer: 1 }
       ]
     },
     {
       id: "division",
       title: "Division",
-      grade: "Grade 4–6",
-      emoji: "🍕",
-      color: "#bfe6f0",
-      blurb: "Split numbers into equal groups.",
+      emoji: "➗",
+      color: "#b8e6ff",
+      grade: "Grade 1 Math",
+      blurb: "Type the missing number in the blank.",
       format: "fill",
       questions: [
-        { q: "12 ÷ 3 =", answer: 4 },
-        { q: "20 ÷ 5 =", answer: 4 },
-        { q: "18 ÷ 6 =", answer: 3 },
-        { q: "24 ÷ 4 =", answer: 6 },
-        { q: "35 ÷ 7 =", answer: 5 },
-        { q: "42 ÷ 6 =", answer: 7 },
-        { q: "56 ÷ 8 =", answer: 7 },
-        { q: "45 ÷ 9 =", answer: 5 },
-        { q: "64 ÷ 8 =", answer: 8 },
-        { q: "81 ÷ 9 =", answer: 9 }
+        { q: "6 / 2 =", answer: "3" },
+        { q: "9 / 3 =", answer: "3" },
+        { q: "8 / 4 =", answer: "2" },
+        { q: "10 / 5 =", answer: "2" },
+        { q: "12 / 3 =", answer: "4" },
+        { q: "12 / 4 =", answer: "3" },
+        { q: "15 / 5 =", answer: "3" },
+        { q: "14 / 2 =", answer: "7" },
+        { q: "18 / 6 =", answer: "3" },
+        { q: "20 / 4 =", answer: "5" }
+      ]
+    },
+    {
+      id: "word-power",
+      title: "Word Power",
+      emoji: "📝",
+      color: "#ffd6a5",
+      grade: "Grade 2 ELA",
+      blurb: "Fill in the missing word or punctuation.",
+      format: "fill",
+      questions: [
+        { q: "The opposite of hot is", answer: "cold" },
+        { q: "A baby cat is called a", answer: "kitten" },
+        { q: "The opposite of day is", answer: "night" },
+        { q: "I ___ to school yesterday. (go)", answer: "went" },
+        { q: "The plural of book is", answer: "books" },
+        { q: "An ___ is a fruit that keeps the doctor away.", answer: "apple" },
+        { q: "The opposite of big is", answer: "small" },
+        { q: "She ___ running fast. (is/are)", answer: "is" },
+        { q: "The color of grass is", answer: "green" },
+        { q: "We use a ___ to write. (pencil/plate)", answer: "pencil" }
       ]
     },
     {
       id: "multiplication",
       title: "Multiplication",
-      grade: "Grade 4–6",
       emoji: "✖️",
-      color: "#c2b8dc",
-      blurb: "Match each equation to its product.",
+      color: "#fbcee9",
+      grade: "Grade 1 Math",
+      blurb: "Match each equation to its answer.",
       format: "match",
       boards: [
         {
           pairs: [
-            { left: "2 × 3", right: "6" },
-            { left: "2 × 5", right: "10" },
-            { left: "3 × 4", right: "12" },
-            { left: "4 × 4", right: "16" },
-            { left: "5 × 6", right: "30" }
+            { left: "2×3", right: "6" },
+            { left: "5×2", right: "10" },
+            { left: "1×6", right: "6" },
+            { left: "2×4", right: "8" },
+            { left: "3×3", right: "9" }
           ]
         },
         {
           pairs: [
-            { left: "6 × 2", right: "12" },
-            { left: "7 × 3", right: "21" },
-            { left: "8 × 4", right: "32" },
-            { left: "9 × 3", right: "27" },
-            { left: "7 × 7", right: "49" }
+            { left: "3×4", right: "12" },
+            { left: "2×6", right: "12" },
+            { left: "5×3", right: "15" },
+            { left: "4×2", right: "8" },
+            { left: "2×7", right: "14" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "world-explorer",
+      title: "World Explorer",
+      emoji: "🌍",
+      color: "#c7d2fe",
+      grade: "Grade 2 Geography",
+      blurb: "Match places and facts from around the world.",
+      format: "match",
+      boards: [
+        {
+          pairs: [
+            { left: "France", right: "Paris" },
+            { left: "Japan", right: "Tokyo" },
+            { left: "Egypt", right: "Cairo" },
+            { left: "Brazil", right: "Brasilia" },
+            { left: "Kenya", right: "Nairobi" }
+          ]
+        },
+        {
+          pairs: [
+            { left: "Ocean", right: "Salt water" },
+            { left: "Desert", right: "Very dry" },
+            { left: "Mountain", right: "Very high" },
+            { left: "Forest", right: "Many trees" },
+            { left: "Island", right: "Land in water" }
           ]
         }
       ]
@@ -159,6 +230,10 @@
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
+  }
+
+  function norm(value) {
+    return String(value == null ? "" : value).trim().toLowerCase();
   }
 
   function money(n) {
@@ -241,6 +316,11 @@
   var screen = document.getElementById("screen");
   var appbar = document.getElementById("appbar");
   var tabbar = document.getElementById("tabbar");
+  var sidebar = document.getElementById("sidebar");
+  var sideWeekly = document.getElementById("sideWeekly");
+  var sideWeeklyBar = document.getElementById("sideWeeklyBar");
+  var sideWeeklyText = document.getElementById("sideWeeklyText");
+  var sideLevel = document.getElementById("sideLevel");
   var profileChip = document.getElementById("profileChip");
   var balanceValue = document.getElementById("balanceValue");
   var profileName = document.getElementById("profileName");
@@ -262,7 +342,7 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.settings.dark ? "dark" : "light");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", state.settings.dark ? "#150a16" : "#ff3d9a");
+    if (meta) meta.setAttribute("content", state.settings.dark ? "#141018" : "#ad46ff");
   }
 
   function applyWeeklyReset() {
@@ -283,6 +363,15 @@
     profileName.textContent = state.user ? state.user.name : "Player";
     profileLevel.textContent = "Lv " + state.level;
     profileAvatar.textContent = state.avatar;
+    var goal = Math.min(state.weekly, WEEKLY_GOAL);
+    if (sideWeekly) sideWeekly.textContent = goal + "/" + WEEKLY_GOAL + " lessons";
+    if (sideWeeklyBar) sideWeeklyBar.style.width = Math.round((goal / WEEKLY_GOAL) * 100) + "%";
+    if (sideWeeklyText) {
+      sideWeeklyText.textContent = state.weekly >= WEEKLY_GOAL
+        ? "Weekly goal crushed. Keep the streak going."
+        : "Finish " + (WEEKLY_GOAL - state.weekly) + " more lesson" + (WEEKLY_GOAL - state.weekly === 1 ? "" : "s") + " this week.";
+    }
+    if (sideLevel) sideLevel.textContent = "Lv " + state.level;
   }
 
   function showToast(message) {
@@ -353,9 +442,13 @@
 
   function updateChrome() {
     var chrome = CHROME[currentRoute] || { bar: false, nav: null };
-    appbar.hidden = !state.user || !chrome.bar;
-    tabbar.hidden = !state.user || !chrome.nav;
-    var buttons = tabbar.querySelectorAll("[data-nav]");
+    var authed = !!state.user;
+    var authRoute = !!AUTH_ROUTES[currentRoute];
+    appbar.hidden = !authed || !chrome.bar;
+    tabbar.hidden = !authed || !chrome.nav;
+    sidebar.hidden = !authed || authRoute;
+    screen.classList.toggle("auth-screen", authRoute);
+    var buttons = document.querySelectorAll("#tabbar [data-nav], #sidebar [data-nav]");
     for (var i = 0; i < buttons.length; i += 1) {
       if (chrome.nav && buttons[i].getAttribute("data-nav") === chrome.nav) {
         buttons[i].setAttribute("aria-current", "page");
@@ -407,7 +500,7 @@
     return '' +
       '<p>You are in, <strong>' + esc(name) + '</strong>. Here is the loop:</p>' +
       '<ol>' +
-      '<li><strong>Study:</strong> finish a 10-question lesson to earn <strong>+75 Brainbucks</strong>.</li>' +
+      '<li><strong>Study:</strong> finish a 10-question lesson to earn <strong>up to 75 Brainbucks</strong>, scaled by your accuracy.</li>' +
       '<li><strong>Catch:</strong> open one of three mystery gifts. You might get nothing, bonus Brainbucks, or a Brainbuzz.</li>' +
       '<li><strong>Compete:</strong> spend Brainbucks on creatures, levels, or raids. A shield blocks a steal.</li>' +
       '</ol>' +
@@ -416,12 +509,44 @@
 
   function helpHTML() {
     return '' +
-      '<p><strong>Earn:</strong> finish all 10 questions in a lesson. You get +75 Brainbucks even if a few answers miss.</p>' +
+      '<p><strong>Earn:</strong> finish all 10 questions in a lesson. Your payout scales with accuracy: 9 out of 10 earns 90% of the 75 Brainbucks.</p>' +
       '<p><strong>Gift:</strong> pick one mystery box. Outcomes are random: nothing, +50 Brainbucks, or a new Brainbuzz.</p>' +
       '<p><strong>Spend:</strong> catch a random Brainbuzz for 100, level up for 150, or raid a friend for 200.</p>' +
       '<p><strong>Shields:</strong> a shielded friend blocks the raid. You are only charged when a steal succeeds.</p>' +
       '<p><strong>Collect:</strong> your collection shows only Brainbuzzes you own, sorted by rarity.</p>' +
       '<p class="fine">This is a front-end demo. Friends and their collections are local sample data.</p>';
+  }
+
+  function authHeroHTML() {
+    return '' +
+      '<div class="auth-hero">' +
+        '<div class="auth-hero-top">' +
+          '<span class="brand-mark xl" aria-hidden="true">🧠</span>' +
+          '<p class="eyebrow">Welcome to Catch a Brainbuzz</p>' +
+        '</div>' +
+        '<h2>Dive into exciting lessons and collect ultra-rare Brainbuzzes.</h2>' +
+        '<p>Finish 10-question rounds, earn Brainbucks, and open mystery gifts. Watch out&mdash;friends can raid your collection, so save up for a shield.</p>' +
+        '<div class="auth-chip-row" aria-hidden="true">' +
+          '<span class="auth-chip">10-question lessons</span>' +
+          '<span class="auth-chip">12 Brainbuzzes</span>' +
+          '<span class="auth-chip">Local demo</span>' +
+        '</div>' +
+        '<div class="auth-bubbles" aria-hidden="true">' +
+          '<span class="auth-bubble bubble-a">🦊</span>' +
+          '<span class="auth-bubble bubble-b">🎁</span>' +
+          '<span class="auth-bubble bubble-c">🐱</span>' +
+          '<span class="auth-bubble bubble-d">⭐</span>' +
+        '</div>' +
+        '<div class="auth-hero-stats">' +
+          '<div><strong>+75</strong><span>max per lesson</span></div>' +
+          '<div><strong>12</strong><span>Brainbuzzes to collect</span></div>' +
+          '<div><strong>4</strong><span>demo friends to raid</span></div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function authShell(panelHTML) {
+    return '<div class="page auth-page"><section class="auth">' + authHeroHTML() + '<div class="auth-panel">' + panelHTML + '</div></section></div>';
   }
 
   function maybeShowTutorial() {
@@ -441,8 +566,7 @@
   }
 
   function renderWelcome() {
-    screen.innerHTML = '' +
-      '<section class="auth">' +
+    screen.innerHTML = authShell('' +
       '<div class="auth-logo" aria-hidden="true">🧠</div>' +
       '<h1>Catch a Brainbuzz</h1>' +
       '<p class="auth-sub">Turn study time into a catch-and-collect adventure.</p>' +
@@ -457,8 +581,7 @@
       '<button class="link-btn" type="button" data-go="forgot" data-mode="username">Forgot username?</button>' +
       '<button class="link-btn" type="button" data-go="signup">Sign up</button>' +
       '</div>' +
-      '<p class="fine">Demo login: any username and password work. Nothing is sent anywhere, and the password is never stored.</p>' +
-      '</section>';
+      '<p class="fine">Demo login: any username and password work. Nothing is sent anywhere, and the password is never stored.</p>');
 
     var form = document.getElementById("loginForm");
     var error = document.getElementById("loginError");
@@ -487,8 +610,7 @@
   }
 
   function renderSignup() {
-    screen.innerHTML = '' +
-      '<section class="auth">' +
+    screen.innerHTML = authShell('' +
       '<div class="auth-logo" aria-hidden="true">🧠</div>' +
       '<h1>Join Brainbuzz!</h1>' +
       '<p class="auth-sub">Create a demo profile and start catching.</p>' +
@@ -500,8 +622,7 @@
       '<button class="btn btn-primary btn-block" type="submit">Create account</button>' +
       '</form>' +
       '<div class="auth-links"><button class="link-btn" type="button" data-go="welcome">Back to log in</button></div>' +
-      '<p class="fine">Demo only: the password is checked for length but never saved. One local profile lives in this browser.</p>' +
-      '</section>';
+      '<p class="fine">Demo only: the password is checked for length but never saved. One local profile lives in this browser.</p>');
 
     var form = document.getElementById("signupForm");
     var error = document.getElementById("signupError");
@@ -550,9 +671,8 @@
       ? "Enter the username or email you used and we will pretend to send a reminder."
       : "Enter your username or email and we will pretend to send a reset link.";
 
-    screen.innerHTML = '' +
-      '<section class="auth">' +
-      '<div class="auth-logo" aria-hidden="true">🔑</div>' +
+    screen.innerHTML = authShell('' +
+      '<div class="auth-logo" aria-hidden="true">🧠</div>' +
       '<h1>' + title + '</h1>' +
       '<p class="auth-sub">' + blurb + '</p>' +
       '<form id="forgotForm" novalidate>' +
@@ -564,8 +684,7 @@
       '<p class="feedback-title">Demo only</p>' +
       '<p>No email is sent. Go back and log in with any password.</p>' +
       '</div>' +
-      '<div class="auth-links"><button class="link-btn" type="button" data-go="welcome">Back to log in</button></div>' +
-      '</section>';
+      '<div class="auth-links"><button class="link-btn" type="button" data-go="welcome">Back to log in</button></div>');
 
     var form = document.getElementById("forgotForm");
     var input = document.getElementById("forgotInput");
@@ -622,51 +741,103 @@
     var pct = Math.min(100, Math.round((done / WEEKLY_GOAL) * 100));
     var remaining = Math.max(0, WEEKLY_GOAL - done);
     var top = topCreature();
-    var topHTML = top
-      ? '<section class="card top-buzz"><span class="buzz-art" aria-hidden="true">' + top.emoji + '</span><div><h2>Top Brainbuzz: ' + esc(top.name) + '</h2><p>' + top.rarity + ' · your highest rarity catch</p></div></section>'
-      : '<section class="card top-buzz"><span class="buzz-art" aria-hidden="true">🥚</span><div><h2>No Brainbuzz yet</h2><p>Finish a lesson and open a gift to catch one.</p></div></section>';
+    var topCard = top
+      ? '<section class="card top-buzz">' +
+          '<p class="eyebrow">Top Brainbuzz</p>' +
+          '<div class="top-buzz-main"><span class="buzz-art" aria-hidden="true">' + top.emoji + '</span><div><h2>' + esc(top.name) + '</h2><p>' + top.rarity + ' · your highest rarity catch</p></div></div>' +
+          '<button class="btn btn-soft btn-block" type="button" id="homeCollection">View collection</button>' +
+        '</section>'
+      : '<section class="card top-buzz">' +
+          '<p class="eyebrow">Top Brainbuzz</p>' +
+          '<div class="top-buzz-main"><span class="buzz-art" aria-hidden="true">🥚</span><div><h2>No Brainbuzz yet</h2><p>Finish a lesson and open a gift to catch one.</p></div></div>' +
+          '<button class="btn btn-soft btn-block" type="button" id="homeCollection">View collection</button>' +
+        '</section>';
 
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<p class="eyebrow">' + greeting + '</p>' +
-      '<h1>Hey, ' + esc(state.user.name) + '!</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Ready for a quick round?</p>' +
-      '</div>' +
-      '<section class="card weekly">' +
-      '<div class="weekly-top"><h2>Weekly progress</h2><span class="weekly-count">' + done + '/' + WEEKLY_GOAL + '</span></div>' +
-      '<div class="bar" role="progressbar" aria-label="Weekly lesson goal" aria-valuemin="0" aria-valuemax="' + WEEKLY_GOAL + '" aria-valuenow="' + Math.min(done, WEEKLY_GOAL) + '"><span style="width:' + pct + '%"></span></div>' +
-      '<p>' + (remaining ? 'Finish ' + remaining + ' more lesson' + (remaining === 1 ? '' : 's') + ' this week to hit the goal.' : 'Weekly goal smashed. Keep going for bragging rights.') + ' You have ' + money(state.brainbucks) + ' Brainbucks.</p>' +
-      '</section>' +
-      '<div class="section-head"><h2>Current lessons</h2><button class="link-btn" type="button" id="seeAll">See all</button></div>' +
-      '<div class="lesson-list">' + LESSONS.map(lessonCardHTML).join('') + '</div>' +
-      topHTML;
+      '<div class="page home-page">' +
+        '<header class="home-hero">' +
+          '<div class="home-hero-copy">' +
+            '<p class="eyebrow">' + greeting + '</p>' +
+            '<h1>Hey, <span class="highlight">' + esc(state.user.name) + '</span>!</h1>' +
+            '<p class="home-lede">Ready for a quick round? Finish a 10-question lesson, earn Brainbucks, and open a mystery gift.</p>' +
+            '<div class="hero-actions">' +
+              '<button class="btn btn-primary" type="button" id="homeStart">Start a lesson</button>' +
+              '<button class="btn btn-soft" type="button" id="homePrizes">Spend Brainbucks</button>' +
+            '</div>' +
+            '<div class="hero-stats">' +
+              '<span class="stat-pill">🪙 <strong>' + money(state.brainbucks) + '</strong> Brainbucks</span>' +
+              '<span class="stat-pill">🏆 <strong>' + state.level + '</strong> Level</span>' +
+              '<span class="stat-pill">🧠 <strong>' + state.caught.length + '</strong> Brainbuzzes</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="home-hero-art" aria-hidden="true">' +
+            '<span class="hero-bubble bubble-1">+75</span>' +
+            '<span class="hero-bubble bubble-2">🪙</span>' +
+            '<span class="hero-mascot">🧠</span>' +
+            '<span class="hero-bubble bubble-3">🎁</span>' +
+          '</div>' +
+        '</header>' +
+        '<div class="home-grid">' +
+          '<div class="home-main">' +
+            '<section class="card weekly">' +
+              '<div class="weekly-top"><h2>Weekly progress</h2><span class="weekly-count">' + done + '/' + WEEKLY_GOAL + '</span></div>' +
+              '<div class="bar" role="progressbar" aria-label="Weekly lesson goal" aria-valuemin="0" aria-valuemax="' + WEEKLY_GOAL + '" aria-valuenow="' + Math.min(done, WEEKLY_GOAL) + '"><span style="width:' + pct + '%"></span></div>' +
+              '<p>' + (remaining ? 'Finish ' + remaining + ' more lesson' + (remaining === 1 ? '' : 's') + ' this week to hit the goal.' : 'Weekly goal smashed. Keep going for bragging rights.') + ' You have ' + money(state.brainbucks) + ' Brainbucks.</p>' +
+            '</section>' +
+            '<div class="section-head"><h2>Current lessons</h2><button class="link-btn" type="button" id="seeAll">See all</button></div>' +
+            '<div class="lesson-list">' + LESSONS.map(lessonCardHTML).join('') + '</div>' +
+          '</div>' +
+          '<aside class="home-side">' +
+            topCard +
+            '<section class="card quick-card">' +
+              '<p class="eyebrow">Next move</p>' +
+              '<h2>Catch something rare</h2>' +
+              '<p>Open a mystery gift after a lesson, or raid a friend for their top Brainbuzz.</p>' +
+              '<div class="quick-actions">' +
+                '<button class="btn btn-primary btn-block" type="button" id="homeCatch">Open prizes</button>' +
+                '<button class="btn btn-soft btn-block" type="button" id="homeCommunity">Visit community</button>' +
+              '</div>' +
+            '</section>' +
+          '</aside>' +
+        '</div>' +
+      '</div>';
 
     bindLessonCards();
     document.getElementById("seeAll").addEventListener("click", function () { go("lessons"); });
+    document.getElementById("homeStart").addEventListener("click", function () { go("lessons"); });
+    document.getElementById("homePrizes").addEventListener("click", function () { go("prizes"); });
+    document.getElementById("homeCatch").addEventListener("click", function () { go("prizes"); });
+    document.getElementById("homeCommunity").addEventListener("click", function () { go("community"); });
+    var homeCollection = document.getElementById("homeCollection");
+    if (homeCollection) homeCollection.addEventListener("click", function () { go("collection"); });
   }
 
   function renderLessons() {
+    var formatLabel = { mc: "Multiple choice", fill: "Fill in the blank", match: "Matching" };
     var cards = LESSONS.map(function (lesson) {
       var pct = Number(state.bestScores[lesson.id]) || 0;
-      return '<article class="card catalog-card">' +
-        '<div>' +
-        '<p class="catalog-meta">' + lesson.grade + '</p>' +
+      return '<article class="card catalog-card" style="--tile:' + lesson.color + '">' +
+        '<div class="catalog-top">' +
+          '<span class="catalog-icon" aria-hidden="true">' + lesson.emoji + '</span>' +
+          '<div class="ring" style="--pct:' + pct + '" role="img" aria-label="' + pct + ' percent best score"><span>' + pct + '%</span></div>' +
+        '</div>' +
+        '<p class="catalog-meta">' + lesson.grade + ' · ' + (formatLabel[lesson.format] || "Lesson") + '</p>' +
         '<h2>' + lesson.title + '</h2>' +
         '<p>' + lesson.blurb + '</p>' +
-        '<button class="btn btn-sm btn-primary" type="button" data-lesson="' + lesson.id + '">' + (pct ? 'Practice again' : 'Start lesson') + '</button>' +
-        '</div>' +
-        '<div class="ring" style="--pct:' + pct + '" role="img" aria-label="' + pct + ' percent complete"><span>' + pct + '%</span></div>' +
+        '<button class="btn btn-primary" type="button" data-lesson="' + lesson.id + '">' + (pct ? 'Practice again' : 'Start lesson') + '</button>' +
         '</article>';
     }).join('');
 
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<p class="eyebrow">Pick a topic</p>' +
-      '<h1>Lessons</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Ten questions per round. Multiple choice, fill in the blank, and matching.</p>' +
-      '</div>' +
-      '<div class="catalog">' + cards + '</div>' +
-      '<p class="fine">Completion shows your best accuracy. You still earn the full +75 for finishing.</p>';
+      '<div class="page lessons-page">' +
+        '<div class="page-head">' +
+          '<p class="eyebrow">Pick a topic</p>' +
+          '<h1>Lessons</h1>' +
+          '<p class="muted">Ten questions per round. Multiple choice, fill in the blank, and matching. Every finished lesson pays up to 75 Brainbucks, scaled by your accuracy.</p>' +
+        '</div>' +
+        '<div class="catalog">' + cards + '</div>' +
+        '<p class="fine">Your best accuracy is saved per lesson. A perfect round pays the full 75; 9 out of 10 pays 90%.</p>' +
+      '</div>';
 
     bindLessonCards();
   }
@@ -684,12 +855,14 @@
       feedback: null,
       board: 0,
       matched: [],
+      matchedRight: [],
       matchedTotal: 0,
       selectedLeft: null,
       rightOrder: lesson.format === "match" ? shuffleIdx(boardSize) : [],
       rewarded: false,
       giftOutcome: null,
-      scorePct: 0
+      scorePct: 0,
+      payout: 0
     };
     go("lesson");
   }
@@ -720,14 +893,19 @@
     var label = isMatch ? "Matches" : "Question";
 
     screen.innerHTML = '' +
-      '<div class="lesson-top">' +
-      '<button class="icon-btn" id="lessonBack" type="button" aria-label="Leave lesson">←</button>' +
-      '<div class="lesson-top-main">' +
-      '<h1>' + lesson.title + '</h1>' +
-      '<div class="progress-row"><span>' + label + ' ' + shown + '/10</span><span>' + run.correct + ' correct</span></div>' +
-      '<div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + totalDone + '"><span style="width:' + (totalDone * 10) + '%"></span></div>' +
-      '</div></div>' +
-      '<div id="lessonBody"></div>';
+      '<div class="page lesson-page">' +
+        '<div class="lesson-layout">' +
+          '<aside class="card lesson-side">' +
+            '<button class="icon-btn" id="lessonBack" type="button" aria-label="Leave lesson">←</button>' +
+            '<p class="eyebrow">Now studying</p>' +
+            '<h1>' + lesson.title + '</h1>' +
+            '<div class="progress-row"><span>' + label + ' ' + shown + '/10</span><span>' + run.correct + ' correct</span></div>' +
+            '<div class="bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="' + totalDone + '"><span style="width:' + (totalDone * 10) + '%"></span></div>' +
+            '<p class="fine">' + (isMatch ? 'Pick an equation, then its answer.' : 'Pick one answer. Feedback appears right away.') + '</p>' +
+          '</aside>' +
+          '<div class="lesson-main" id="lessonBody"></div>' +
+        '</div>' +
+      '</div>';
 
     document.getElementById("lessonBack").addEventListener("click", confirmLeaveLesson);
     var body = document.getElementById("lessonBody");
@@ -814,12 +992,13 @@
     var run = lessonRun;
     var q = run.lesson.questions[run.index];
     var value = run.answered && run.feedback ? esc(run.feedback.value) : "";
+    var numeric = /^-?\d+(\.\d+)?$/.test(String(q.answer).trim());
     body.innerHTML = '<div class="card">' +
       '<p class="eyebrow">' + run.lesson.title + '</p>' +
       '<h2 class="question" id="questionText" tabindex="-1">' + q.q + '</h2>' +
       '<form class="fill-form" id="fillForm" novalidate>' +
       '<label class="sr-only" for="fillAnswer">Your answer</label>' +
-      '<input id="fillAnswer" inputmode="numeric" autocomplete="off" value="' + value + '"' + (run.answered ? ' disabled' : '') + '>' +
+      '<input id="fillAnswer" type="text"' + (numeric ? ' inputmode="numeric"' : ' inputmode="text" autocapitalize="none" spellcheck="false"') + ' autocomplete="off" autocorrect="off" value="' + value + '"' + (run.answered ? ' disabled' : '') + '>' +
       '<button class="btn btn-primary" type="submit"' + (run.answered ? ' disabled' : '') + '>Submit</button>' +
       '</form>' +
       feedbackHTML() +
@@ -839,7 +1018,7 @@
         input.focus();
         return;
       }
-      var ok = Number(raw) === q.answer;
+      var ok = numeric ? Number(raw) === Number(q.answer) : norm(raw) === norm(q.answer);
       run.answered = true;
       run.feedback = { kind: "fill", ok: ok, value: raw };
       if (ok) { run.correct += 1; beep(true); } else { run.mistakes += 1; beep(false); }
@@ -875,7 +1054,7 @@
 
     var rightHTML = run.rightOrder.map(function (li) {
       var pair = board.pairs[li];
-      var matched = run.matched.indexOf(li) !== -1;
+      var matched = run.matchedRight.indexOf(li) !== -1;
       return '<button class="match-btn' + (matched ? ' matched' : '') + '" type="button" data-right="' + li + '"' + (matched ? ' disabled' : '') + '>' + pair.right + '</button>';
     }).join('');
 
@@ -919,8 +1098,11 @@
           return;
         }
         var li = Number(this.getAttribute("data-right"));
-        if (li === run.selectedLeft) {
-          run.matched.push(run.selectedLeft);
+        if (run.matchedRight.indexOf(li) !== -1) return;
+        var selected = run.selectedLeft;
+        if (board.pairs[li].right === board.pairs[selected].right) {
+          run.matched.push(selected);
+          run.matchedRight.push(li);
           run.matchedTotal += 1;
           run.correct += 1;
           run.selectedLeft = null;
@@ -948,6 +1130,7 @@
       if (run.board < run.lesson.boards.length - 1) {
         run.board += 1;
         run.matched = [];
+        run.matchedRight = [];
         run.selectedLeft = null;
         run.rightOrder = shuffleIdx(run.lesson.boards[run.board].pairs.length);
         render();
@@ -973,11 +1156,12 @@
     var attempts = run.correct + run.mistakes;
     var pct = attempts ? Math.round((run.correct / attempts) * 100) : 100;
     run.scorePct = pct;
+    run.payout = Math.round(LESSON_PAYOUT * pct / 100);
     var id = run.lesson.id;
     state.bestScores[id] = Math.max(Number(state.bestScores[id]) || 0, pct);
     state.weekly += 1;
     state.weekKey = currentWeekKey();
-    state.brainbucks += LESSON_PAYOUT;
+    state.brainbucks += run.payout;
     run.rewarded = true;
     save();
     go("gift");
@@ -1046,7 +1230,7 @@
     }
 
     if (run.giftOutcome) {
-      screen.innerHTML = giftOutcomeHTML(run.giftOutcome);
+      screen.innerHTML = '<div class="page gift-page"><div class="card gift-result-card">' + giftOutcomeHTML(run.giftOutcome) + '</div></div>';
       var giftTitle = document.getElementById("giftTitle");
       if (giftTitle) giftTitle.focus({ preventScroll: true });
       document.getElementById("giftContinue").addEventListener("click", function () {
@@ -1057,19 +1241,25 @@
     }
 
     screen.innerHTML = '' +
-      '<div class="gift-head">' +
-      '<span class="big" aria-hidden="true">🎉</span>' +
-      '<p class="eyebrow">Lesson complete</p>' +
-      '<h1>Choose a gift</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">' + run.lesson.title + ' · ' + run.scorePct + '% accuracy</p>' +
-      '<span class="gift-reward">🪙 +' + LESSON_PAYOUT + ' Brainbucks</span>' +
-      '</div>' +
-      '<div class="gift-boxes">' +
-      [1, 2, 3].map(function (n) {
-        return '<button class="gift-box" type="button" data-gift="' + n + '"><span aria-hidden="true">🎁</span><span>Gift ' + n + '</span></button>';
-      }).join('') +
-      '</div>' +
-      '<p class="fine" style="text-align:center">One pick. The outcome is random: nothing, bonus Brainbucks, or a Brainbuzz.</p>';
+      '<div class="page gift-page">' +
+        '<div class="gift-layout">' +
+          '<div class="gift-copy">' +
+            '<span class="big" aria-hidden="true">🎉</span>' +
+            '<p class="eyebrow">Lesson complete</p>' +
+            '<h1>Choose a gift</h1>' +
+            '<p class="muted">' + run.lesson.title + ' · ' + run.scorePct + '% accuracy</p>' +
+            '<span class="gift-reward">🪙 +' + run.payout + ' Brainbucks</span>' +
+            '<p class="fine">One pick. The outcome is random: nothing, bonus Brainbucks, or a Brainbuzz.</p>' +
+          '</div>' +
+          '<div class="card gift-panel">' +
+            '<div class="gift-boxes">' +
+              [1, 2, 3].map(function (n) {
+                return '<button class="gift-box" type="button" data-gift="' + n + '"><span aria-hidden="true">🎁</span><span>Gift ' + n + '</span></button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
     var boxes = screen.querySelectorAll("[data-gift]");
     for (var i = 0; i < boxes.length; i += 1) {
@@ -1096,32 +1286,37 @@
 
   function storeCardHTML(opts) {
     var disabled = state.brainbucks >= opts.cost ? '' : ' disabled';
-    return '<article class="card store-card">' +
+    return '<article class="card store-card" style="--tile:' + opts.tile + '">' +
       '<span class="store-icon" aria-hidden="true">' + opts.icon + '</span>' +
       '<div>' +
       '<h2>' + opts.title + '</h2>' +
       '<p>' + opts.desc + '</p>' +
       '<span class="price">🪙 ' + opts.cost + '</span>' +
-      '<div style="margin-top:8px"><button class="btn btn-sm ' + (opts.primary ? 'btn-primary' : 'btn-soft') + '" type="button" id="' + opts.id + '"' + disabled + '>' + opts.action + '</button></div>' +
       '</div>' +
+      '<button class="btn ' + (opts.primary ? 'btn-primary' : 'btn-soft') + '" type="button" id="' + opts.id + '"' + disabled + '>' + opts.action + '</button>' +
       '</article>';
   }
 
   function renderPrizes() {
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<p class="eyebrow">Spend your Brainbucks</p>' +
-      '<h1>Prizes</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Catch creatures, level up, or raid a friend.</p>' +
-      '</div>' +
-      '<div class="balance-note"><span>Your balance</span><strong>🪙 ' + money(state.brainbucks) + '</strong></div>' +
-      '<div class="store">' +
-      storeCardHTML({ icon: '🎲', title: 'Catch a Brainbuzz', desc: 'Try to catch a random Brainbuzz. Duplicates pay 25 Brainbucks.', cost: COSTS.catch, id: 'buyCatch', action: 'Catch', primary: true }) +
-      storeCardHTML({ icon: '⬆️', title: 'Level Up', desc: 'Bump your profile level by one.', cost: COSTS.level, id: 'buyLevel', action: 'Level up', primary: false }) +
-      storeCardHTML({ icon: '🦹', title: 'Steal a Brainbuzz', desc: 'Raid a friend. A shield blocks the steal, and you are only charged on success.', cost: COSTS.steal, id: 'startSteal', action: 'Find a target', primary: false }) +
-      '</div>' +
-      '<button class="btn btn-soft btn-block" type="button" id="earnBtn" style="margin-top:14px">Earn Brainbucks in a lesson</button>' +
-      '<p class="fine">Prices match the prototype: 100 catch, 150 level, 200 raid. Finishing a lesson pays 75.</p>';
+      '<div class="page prizes-page">' +
+        '<div class="page-head">' +
+          '<p class="eyebrow">Spend your Brainbucks</p>' +
+          '<h1>Prizes</h1>' +
+          '<p class="muted">Catch creatures, level up, or raid a friend. Duplicate catches pay you back 25 Brainbucks.</p>' +
+        '</div>' +
+        '<div class="balance-note"><span>Your balance</span><strong>🪙 ' + money(state.brainbucks) + '</strong></div>' +
+        '<div class="store" style="margin-top:20px">' +
+          storeCardHTML({ icon: '🎲', title: 'Catch a Brainbuzz', desc: 'Try to catch a random Brainbuzz. Duplicates pay 25 Brainbucks.', cost: COSTS.catch, id: 'buyCatch', action: 'Catch', primary: true, tile: '#fdc700' }) +
+          storeCardHTML({ icon: '⬆️', title: 'Level Up', desc: 'Bump your profile level by one.', cost: COSTS.level, id: 'buyLevel', action: 'Level up', primary: false, tile: '#e9d5ff' }) +
+          storeCardHTML({ icon: '🦹', title: 'Steal a Brainbuzz', desc: 'Raid a friend. A shield blocks the steal, and you are only charged on success.', cost: COSTS.steal, id: 'startSteal', action: 'Find a target', primary: false, tile: '#fbcee9' }) +
+        '</div>' +
+        '<section class="card" style="margin-top:20px">' +
+          '<h2>How the economy works</h2>' +
+          '<p class="muted">Finishing a lesson pays up to 75 Brainbucks, scaled by accuracy. Gifts can pay 50 or grant a creature. A raid costs 200 only when it succeeds.</p>' +
+          '<button class="btn btn-soft" type="button" id="earnBtn">Earn Brainbucks in a lesson</button>' +
+        '</section>' +
+      '</div>';
 
     document.getElementById("buyCatch").addEventListener("click", buyCatch);
     document.getElementById("buyLevel").addEventListener("click", buyLevel);
@@ -1215,12 +1410,14 @@
     }
 
     screen.innerHTML = '' +
-      '<div class="result">' +
-      '<span class="big-icon" aria-hidden="true">' + icon + '</span>' +
-      '<h1 id="resultTitle" tabindex="-1">' + title + '</h1>' +
-      card +
-      '<p>' + text + '</p>' +
-      '<button class="btn btn-primary" type="button" id="resultContinue">' + nextLabel + '</button>' +
+      '<div class="page result-page">' +
+        '<div class="result">' +
+          '<span class="big-icon" aria-hidden="true">' + icon + '</span>' +
+          '<h1 id="resultTitle" tabindex="-1">' + title + '</h1>' +
+          card +
+          '<p>' + text + '</p>' +
+          '<button class="btn btn-primary" type="button" id="resultContinue">' + nextLabel + '</button>' +
+        '</div>' +
       '</div>';
 
     var resultTitle = document.getElementById("resultTitle");
@@ -1245,16 +1442,24 @@
         '<span aria-hidden="true">›</span>' +
         '</button>';
     }).join('');
+    var shielded = state.friends.filter(function (friend) { return friend.shield; }).length;
 
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<p class="eyebrow">Compare and compete</p>' +
-      '<h1>Community</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Check your friends, then raid a collection.</p>' +
-      '</div>' +
-      '<div class="friend-list">' + cards + '</div>' +
-      '<button class="btn btn-primary btn-block" type="button" id="communityRaid" style="margin-top:14px">Steal a Brainbuzz · ' + COSTS.steal + '</button>' +
-      '<p class="fine">Shields block a raid. You are only charged when a steal succeeds.</p>';
+      '<div class="page community-page">' +
+        '<div class="page-head">' +
+          '<p class="eyebrow">Compare and compete</p>' +
+          '<h1>Community</h1>' +
+          '<p class="muted">Check your friends, compare collections, then raid a friend for a Brainbuzz you do not own.</p>' +
+        '</div>' +
+        '<div class="community-stats">' +
+          '<span class="stat-pill">👥 <strong>' + state.friends.length + '</strong> friends</span>' +
+          '<span class="stat-pill">🛡 <strong>' + shielded + '</strong> shielded</span>' +
+          '<span class="stat-pill">🪙 <strong>' + money(state.brainbucks) + '</strong> Brainbucks</span>' +
+        '</div>' +
+        '<div class="friend-list">' + cards + '</div>' +
+        '<button class="btn btn-primary btn-block" type="button" id="communityRaid" style="margin-top:20px">Steal a Brainbuzz · ' + COSTS.steal + '</button>' +
+        '<p class="fine">Shields block a raid. You are only charged when a steal succeeds.</p>' +
+      '</div>';
 
     var friendCards = screen.querySelectorAll("[data-friend]");
     for (var i = 0; i < friendCards.length; i += 1) {
@@ -1281,26 +1486,38 @@
     var chips = friend.lessons.map(lessonById).filter(Boolean).map(function (lesson) {
       return '<span class="tag">' + lesson.title + '</span>';
     }).join('');
+    var collection = friend.buzzes.map(byId).filter(Boolean).map(function (creature) {
+      return creatureCardHTML(creature);
+    }).join('');
 
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<button class="link-btn" type="button" id="friendBack">← Community</button>' +
-      '<h1>' + esc(friend.name) + '</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Friend profile</p>' +
-      '</div>' +
-      '<section class="card">' +
-      '<div class="profile-hero" style="margin-bottom:10px">' +
-      '<span class="avatar-xl" aria-hidden="true">' + friend.avatar + '</span>' +
-      '<div><h2 style="margin:0 0 2px">' + esc(friend.name) + '</h2><p class="muted" style="margin:0;font-size:.78rem">Level ' + friend.level + '</p>' +
-      (friend.shield ? '<span class="shield-tag">🛡 Shield active</span>' : '<span class="tag">Open to raid</span>') +
-      '</div></div>' +
-      '<h2 style="font-size:.9rem">Top Brainbuzz</h2>' +
-      (top ? '<div class="top-buzz" style="margin-top:0"><span class="buzz-art" aria-hidden="true">' + top.emoji + '</span><div><h2 style="margin:0">' + esc(top.name) + '</h2><p>' + top.rarity + '</p></div></div>' : '<p class="fine" style="margin:0">No Brainbuzz yet.</p>') +
-      '</section>' +
-      '<div class="section-head"><h2>Current lessons</h2></div>' +
-      '<div class="tag-row">' + (chips || '<span class="tag">No lessons yet</span>') + '</div>' +
-      '<button class="btn btn-primary btn-block" type="button" id="raidFriend" style="margin-top:16px">Steal a Brainbuzz · ' + COSTS.steal + '</button>' +
-      '<p class="fine">' + (friend.shield ? 'This friend has a shield, so the raid will be blocked.' : 'No shield. The steal can go through.') + ' You are only charged on success.</p>';
+      '<div class="page friend-page">' +
+        '<div class="page-head">' +
+          '<button class="link-btn" type="button" id="friendBack">← Community</button>' +
+          '<h1>' + esc(friend.name) + '</h1>' +
+          '<p class="muted">Friend profile</p>' +
+        '</div>' +
+        '<div class="friend-profile-grid">' +
+          '<section class="card friend-profile-card">' +
+            '<div class="profile-hero">' +
+              '<span class="avatar-xl" aria-hidden="true">' + friend.avatar + '</span>' +
+              '<div><h2 style="margin:0 0 2px">' + esc(friend.name) + '</h2><p class="muted" style="margin:0">Level ' + friend.level + '</p>' +
+              (friend.shield ? '<span class="shield-tag">🛡 Shield active</span>' : '<span class="tag">Open to raid</span>') +
+              '</div>' +
+            '</div>' +
+            '<h2>Top Brainbuzz</h2>' +
+            (top ? '<div class="top-buzz" style="margin-top:0"><span class="buzz-art" aria-hidden="true">' + top.emoji + '</span><div><h2 style="margin:0">' + esc(top.name) + '</h2><p>' + top.rarity + '</p></div></div>' : '<p class="fine" style="margin:0">No Brainbuzz yet.</p>') +
+            '<h2 style="margin-top:20px">Current lessons</h2>' +
+            '<div class="tag-row">' + (chips || '<span class="tag">No lessons yet</span>') + '</div>' +
+            '<button class="btn btn-primary btn-block" type="button" id="raidFriend" style="margin-top:20px">Steal a Brainbuzz · ' + COSTS.steal + '</button>' +
+            '<p class="fine">' + (friend.shield ? 'This friend has a shield, so the raid will be blocked.' : 'No shield. The steal can go through.') + ' You are only charged on success.</p>' +
+          '</section>' +
+          '<section class="card friend-collection-card">' +
+            '<div class="section-head" style="margin-top:0"><h2>Their Brainbuzzes</h2><span class="tag">' + friend.buzzes.length + ' owned</span></div>' +
+            (collection ? '<div class="buzz-grid">' + collection + '</div>' : '<p class="fine">No Brainbuzzes to show.</p>') +
+          '</section>' +
+        '</div>' +
+      '</div>';
 
     document.getElementById("friendBack").addEventListener("click", function () { go("community"); });
     document.getElementById("raidFriend").addEventListener("click", function () {
@@ -1321,14 +1538,16 @@
     }).join('');
 
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<button class="link-btn" type="button" id="stealBack">← Prizes</button>' +
-      '<h1>Steal a Brainbuzz</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Pick a friend to raid. Shields block the steal.</p>' +
-      '</div>' +
-      '<div class="balance-note"><span>Raid cost</span><strong>🪙 ' + COSTS.steal + ' · you have ' + money(state.brainbucks) + '</strong></div>' +
-      (affordable ? '' : '<p class="feedback bad" style="margin-bottom:12px"><strong>You need ' + (COSTS.steal - state.brainbucks) + ' more Brainbucks.</strong> Finish a lesson or open a gift.</p>') +
-      '<div class="raid-targets">' + targets + '</div>';
+      '<div class="page steal-page">' +
+        '<div class="page-head">' +
+          '<button class="link-btn" type="button" id="stealBack">← Prizes</button>' +
+          '<h1>Steal a Brainbuzz</h1>' +
+          '<p class="muted">Pick a friend to raid. Shields block the steal.</p>' +
+        '</div>' +
+        '<div class="balance-note"><span>Raid cost</span><strong>🪙 ' + COSTS.steal + ' · you have ' + money(state.brainbucks) + '</strong></div>' +
+        (affordable ? '' : '<p class="feedback bad" style="margin:16px 0"><strong>You need ' + (COSTS.steal - state.brainbucks) + ' more Brainbucks.</strong> Finish a lesson or open a gift.</p>') +
+        '<div class="raid-targets" style="margin-top:20px">' + targets + '</div>' +
+      '</div>';
 
     document.getElementById("stealBack").addEventListener("click", function () { go("prizes"); });
     var targetButtons = screen.querySelectorAll("[data-target]");
@@ -1374,23 +1593,35 @@
     }).join('');
 
     screen.innerHTML = '' +
-      '<div class="profile-hero">' +
-      '<span class="avatar-xl" aria-hidden="true">' + state.avatar + '</span>' +
-      '<div><h1>' + esc(state.user.name) + '</h1><p>@' + esc(state.user.username || "player") + '</p><span class="level-chip">Level ' + state.level + '</span></div>' +
-      '</div>' +
-      '<section class="card">' +
-      '<div class="balance-note" style="margin-bottom:10px"><span>Brainbucks</span><strong>🪙 ' + money(state.brainbucks) + '</strong></div>' +
-      '<h2 style="font-size:.9rem">Top Brainbuzz</h2>' +
-      (top
-        ? '<div class="top-buzz" style="margin-top:0"><span class="buzz-art" aria-hidden="true">' + top.emoji + '</span><div><h2 style="margin:0">' + esc(top.name) + '</h2><p>' + top.rarity + '</p></div></div>'
-        : '<p class="fine" style="margin:0">Catch your first Brainbuzz from a gift or the Prizes store.</p>') +
-      '</section>' +
-      '<div class="action-row">' +
-      '<button class="btn btn-primary" type="button" id="collectionBtn">My Brainbuzz Collection</button>' +
-      '<button class="btn btn-soft" type="button" id="settingsBtn">Settings</button>' +
-      '</div>' +
-      '<section class="card"><h2 style="font-size:.9rem">Current lessons</h2>' + lessonRows + '</section>' +
-      '<button class="btn btn-danger btn-block" type="button" id="logoutBtn" style="margin-top:14px">Log Out</button>';
+      '<div class="page profile-page">' +
+        '<div class="page-head">' +
+          '<p class="eyebrow">Your profile</p>' +
+          '<h1>Player card</h1>' +
+          '<p class="muted">Your demo profile, progress, and collection shortcuts.</p>' +
+        '</div>' +
+        '<div class="profile-grid">' +
+          '<section class="card profile-main">' +
+            '<div class="profile-hero">' +
+              '<span class="avatar-xl" aria-hidden="true">' + state.avatar + '</span>' +
+              '<div><h1>' + esc(state.user.name) + '</h1><p>@' + esc(state.user.username || "player") + '</p><span class="level-chip">Level ' + state.level + '</span></div>' +
+            '</div>' +
+            '<div class="balance-note" style="margin:18px 0"><span>Brainbucks</span><strong>🪙 ' + money(state.brainbucks) + '</strong></div>' +
+            '<h2>Top Brainbuzz</h2>' +
+            (top
+              ? '<div class="top-buzz" style="margin-top:0"><span class="buzz-art" aria-hidden="true">' + top.emoji + '</span><div><h2 style="margin:0">' + esc(top.name) + '</h2><p>' + top.rarity + '</p></div></div>'
+              : '<p class="fine" style="margin:0">Catch your first Brainbuzz from a gift or the Prizes store.</p>') +
+            '<div class="action-row">' +
+              '<button class="btn btn-primary" type="button" id="collectionBtn">My Brainbuzz Collection</button>' +
+              '<button class="btn btn-soft" type="button" id="settingsBtn">Settings</button>' +
+            '</div>' +
+          '</section>' +
+          '<aside class="profile-side">' +
+            '<section class="card"><h2>Current lessons</h2>' + lessonRows + '</section>' +
+            '<section class="card"><h2>About this demo</h2><p class="muted">Your profile, collection, and Brainbucks live in this browser only. No account or password is ever stored.</p></section>' +
+            '<button class="btn btn-danger btn-block" type="button" id="logoutBtn">Log Out</button>' +
+          '</aside>' +
+        '</div>' +
+      '</div>';
 
     document.getElementById("collectionBtn").addEventListener("click", function () { go("collection"); });
     document.getElementById("settingsBtn").addEventListener("click", function () { go("settings"); });
@@ -1406,6 +1637,7 @@
   function renderCollection() {
     var owned = state.caught.map(byId).filter(Boolean);
     var top = topCreature();
+    var pct = Math.round((owned.length / CREATURES.length) * 100);
     var groups = ["Ultimate", "Ultra Rare", "Rare", "Common"].map(function (rarity) {
       var list = owned.filter(function (creature) { return creature.rarity === rarity; });
       if (!list.length) return "";
@@ -1416,12 +1648,18 @@
     }).join('');
 
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<button class="link-btn" type="button" id="collectionBack">← Profile</button>' +
-      '<h1>My Brainbuzz Collection</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">' + owned.length + ' of ' + CREATURES.length + ' owned. Only your catches are shown.</p>' +
-      '</div>' +
-      (groups || '<div class="empty"><span class="big" aria-hidden="true">🥚</span>No Brainbuzz yet. Finish a lesson and open a gift.</div>');
+      '<div class="page collection-page">' +
+        '<div class="page-head">' +
+          '<button class="link-btn" type="button" id="collectionBack">← Profile</button>' +
+          '<h1>My Brainbuzz Collection</h1>' +
+          '<p class="muted">Only your catches are shown. Grouped by rarity, with one Top marker.</p>' +
+        '</div>' +
+        '<section class="card collection-summary">' +
+          '<div><p class="eyebrow">Collection progress</p><h1>' + owned.length + ' of ' + CREATURES.length + '</h1><p class="muted">Brainbuzzes owned</p></div>' +
+          '<div class="collection-meta"><strong>' + pct + '% complete</strong><div class="bar" role="progressbar" aria-label="Collection completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div></div>' +
+        '</section>' +
+        (groups || '<div class="empty"><span class="big" aria-hidden="true">🎉</span>No Brainbuzz yet. Finish a lesson and open a gift.</div>') +
+      '</div>';
 
     document.getElementById("collectionBack").addEventListener("click", function () { go("profile"); });
   }
@@ -1435,20 +1673,28 @@
 
   function renderSettings() {
     screen.innerHTML = '' +
-      '<div class="page-head">' +
-      '<button class="link-btn" type="button" id="settingsBack">← Profile</button>' +
-      '<h1>Settings</h1>' +
-      '<p class="muted" style="margin:0;font-size:.82rem">Tune the demo to your taste.</p>' +
-      '</div>' +
-      '<div class="settings-list">' +
-      settingRow("notifications", "Notifications", "Study reminders (demo only)", state.settings.notifications) +
-      settingRow("sound", "Sound Effects", "Correct and wrong answer chimes", state.settings.sound) +
-      settingRow("dark", "Dark Mode", "Swap the app theme", state.settings.dark) +
-      settingRow("autosave", "Auto Save Progress", "Keep progress in this browser", state.settings.autosave) +
-      '</div>' +
-      '<button class="btn btn-soft btn-block" type="button" id="helpBtn" style="margin-top:14px">Need help?</button>' +
-      '<button class="btn btn-danger btn-block" type="button" id="resetBtn" style="margin-top:8px">Reset demo data</button>' +
-      '<p class="fine">Demo settings live in this browser. No notifications are sent.</p>';
+      '<div class="page settings-page">' +
+        '<div class="page-head">' +
+          '<button class="link-btn" type="button" id="settingsBack">← Profile</button>' +
+          '<h1>Settings</h1>' +
+          '<p class="muted">Tune the demo to your taste.</p>' +
+        '</div>' +
+        '<div class="settings-layout">' +
+          '<section class="card settings-card">' +
+            '<h2>Preferences</h2>' +
+            '<div class="settings-list">' +
+              settingRow("notifications", "Notifications", "Study reminders (demo only)", state.settings.notifications) +
+              settingRow("sound", "Sound Effects", "Correct and wrong answer chimes", state.settings.sound) +
+              settingRow("dark", "Dark Mode", "Swap the app theme", state.settings.dark) +
+              settingRow("autosave", "Auto Save Progress", "Keep progress in this browser", state.settings.autosave) +
+            '</div>' +
+          '</section>' +
+          '<aside class="settings-side">' +
+            '<section class="card"><h2>Demo boundary</h2><p class="muted">There are no real accounts, notifications, or payments. Progress and settings stay in this browser.</p><button class="btn btn-soft btn-block" type="button" id="helpBtn">Need help?</button></section>' +
+            '<section class="card"><h2>Reset</h2><p class="muted">Clear your demo progress and start over.</p><button class="btn btn-danger btn-block" type="button" id="resetBtn">Reset demo data</button></section>' +
+          '</aside>' +
+        '</div>' +
+      '</div>';
 
     var switches = screen.querySelectorAll("[data-setting]");
     for (var i = 0; i < switches.length; i += 1) {
@@ -1483,10 +1729,12 @@
   }
 
   function bindGlobal() {
-    tabbar.addEventListener("click", function (event) {
+    var navClick = function (event) {
       var button = event.target.closest("[data-nav]");
       if (button) go(button.getAttribute("data-nav"));
-    });
+    };
+    tabbar.addEventListener("click", navClick);
+    sidebar.addEventListener("click", navClick);
     profileChip.addEventListener("click", function () { go("profile"); });
     modalClose.addEventListener("click", function () { closeModal(); });
     modalBackdrop.addEventListener("click", function (event) {

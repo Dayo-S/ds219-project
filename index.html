@@ -5,49 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catch a Brainbuzz</title>
   <meta name="description" content="A gamified study demo: finish lessons, earn Brainbucks, catch Brainbuzzes, and raid friends.">
-  <meta name="theme-color" content="#ff3d9a">
+  <meta name="theme-color" content="#ad46ff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
     <span class="blob blob-pink"></span>
-    <span class="blob blob-lavender"></span>
-    <span class="blob blob-blue"></span>
+    <span class="blob blob-purple"></span>
+    <span class="blob blob-yellow"></span>
   </div>
 
-  <div class="phone" id="phone">
-    <header class="appbar" id="appbar" hidden>
-      <div class="balance" aria-label="Brainbucks balance">
-        <span class="coin" aria-hidden="true">🪙</span>
-        <strong id="balanceValue">0</strong>
-        <span class="balance-label">Brainbucks</span>
-      </div>
-      <button class="profile-chip" id="profileChip" type="button">
-        <span class="profile-avatar" id="profileAvatar" aria-hidden="true">🦊</span>
-        <span class="profile-meta">
-          <span class="profile-name" id="profileName">Player</span>
-          <small id="profileLevel">Lv 1</small>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" hidden>
+      <div class="side-brand">
+        <span class="side-logo" aria-hidden="true">🧠</span>
+        <span class="side-brand-copy">
+          <strong>Catch a Brainbuzz</strong>
+          <small>Study. Catch. Repeat.</small>
         </span>
-      </button>
-    </header>
+      </div>
 
-    <main class="screen" id="screen" tabindex="-1"></main>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button type="button" data-nav="home">
+          <span class="side-nav-icon" aria-hidden="true">🏠</span>
+          <span class="side-nav-copy"><strong>Home</strong><small>Your dashboard</small></span>
+        </button>
+        <button type="button" data-nav="community">
+          <span class="side-nav-icon" aria-hidden="true">👥</span>
+          <span class="side-nav-copy"><strong>Community</strong><small>Friends and raids</small></span>
+        </button>
+        <button type="button" data-nav="lessons">
+          <span class="side-nav-icon" aria-hidden="true">📚</span>
+          <span class="side-nav-copy"><strong>Lessons</strong><small>Earn Brainbucks</small></span>
+        </button>
+        <button type="button" data-nav="prizes">
+          <span class="side-nav-icon" aria-hidden="true">🎁</span>
+          <span class="side-nav-copy"><strong>Prizes</strong><small>Catch and spend</small></span>
+        </button>
+      </nav>
 
-    <nav class="tabbar" id="tabbar" aria-label="Main navigation" hidden>
-      <button type="button" data-nav="home">
-        <span aria-hidden="true">🏠</span><span>Home</span>
-      </button>
-      <button type="button" data-nav="community">
-        <span aria-hidden="true">👥</span><span>Community</span>
-      </button>
-      <button type="button" data-nav="lessons">
-        <span aria-hidden="true">📚</span><span>Lessons</span>
-      </button>
-      <button type="button" data-nav="prizes">
-        <span aria-hidden="true">🎁</span><span>Prizes</span>
-      </button>
-    </nav>
+      <section class="side-weekly" aria-label="Weekly progress summary">
+        <p class="eyebrow">Weekly goal</p>
+        <div class="side-weekly-top">
+          <strong id="sideWeekly">0/5 lessons</strong>
+          <span id="sideLevel">Lv 1</span>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <span id="sideWeeklyBar" style="width:0%"></span>
+        </div>
+        <p id="sideWeeklyText" class="side-weekly-text">Finish 5 lessons this week.</p>
+      </section>
+
+      <div class="side-foot">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Demo mode · local only</span>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="appbar" id="appbar" hidden>
+        <div class="appbar-brand">
+          <span class="appbar-logo" aria-hidden="true">🧠</span>
+          <span class="appbar-brand-copy">
+            <strong>Catch a Brainbuzz</strong>
+            <small>Demo mode</small>
+          </span>
+        </div>
+        <div class="appbar-actions">
+          <div class="balance" aria-label="Brainbucks balance">
+            <span class="coin" aria-hidden="true">🪙</span>
+            <strong id="balanceValue">0</strong>
+            <span class="balance-label">Brainbucks</span>
+          </div>
+          <button class="profile-chip" id="profileChip" type="button">
+            <span class="profile-avatar" id="profileAvatar" aria-hidden="true">🦊</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="profileName">Player</span>
+              <small id="profileLevel">Lv 1</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen" id="screen" tabindex="-1"></main>
+
+      <nav class="tabbar" id="tabbar" aria-label="Main navigation" hidden>
+        <button type="button" data-nav="home">
+          <span aria-hidden="true">🏠</span><span>Home</span>
+        </button>
+        <button type="button" data-nav="community">
+          <span aria-hidden="true">👥</span><span>Community</span>
+        </button>
+        <button type="button" data-nav="lessons">
+          <span aria-hidden="true">📚</span><span>Lessons</span>
+        </button>
+        <button type="button" data-nav="prizes">
+          <span aria-hidden="true">🎁</span><span>Prizes</span>
+        </button>
+      </nav>
+    </div>
 
     <div class="modal-backdrop" id="modalBackdrop" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
